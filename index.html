@@ -86,7 +86,35 @@
       </section>
     </main>
 
-    <!-- TAB 2: MY WALLET -->
+    <!-- TAB 2: CREDITS TRACKER -->
+    <main id="tab-credits" class="tab-view" role="tabpanel">
+      <section class="section-block">
+        <div class="wallet-toolbar">
+          <div>
+            <span class="section-eyebrow">STATEMENT CREDITS</span>
+            <h2 class="view-heading">年度 / 季度报销</h2>
+          </div>
+          <span id="creditsPeriodLabel" class="period-pill">2026 Q4</span>
+        </div>
+
+        <!-- Summary Banner -->
+        <div id="creditsSummary" class="credits-summary"></div>
+
+        <!-- Filter Pills -->
+        <div id="creditsFilterBar" class="subcat-bar credits-filter-bar">
+          <button class="subcat-pill active" data-cfilter="all" type="button">全部</button>
+          <button class="subcat-pill" data-cfilter="unused" type="button">待使用</button>
+          <button class="subcat-pill" data-cfilter="monthly" type="button">月度</button>
+          <button class="subcat-pill" data-cfilter="quarterly" type="button">季度</button>
+          <button class="subcat-pill" data-cfilter="semiannual" type="button">半年</button>
+          <button class="subcat-pill" data-cfilter="annual" type="button">年度/周年</button>
+        </div>
+
+        <div id="creditsList" class="credits-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: MY WALLET -->
     <main id="tab-wallet" class="tab-view" role="tabpanel">
       <section class="section-block">
         <div class="wallet-toolbar">
@@ -115,11 +143,18 @@
         <div class="wallet-toolbar">
           <div>
             <span class="section-eyebrow">POINT VALUATIONS</span>
-            <h2 class="view-heading">积分估值 (¢ / pt)</h2>
+            <h2 class="view-heading">积分估值</h2>
           </div>
           <button id="resetValuationsBtn" class="ghost-btn" type="button">恢复默认</button>
         </div>
-        <p class="helper-copy">调整各家积分每点价值（美分），首页的等效返现率会自动重新计算并实时重排最佳卡片。</p>
+        <div class="fx-rate-bar">
+          <span class="fx-rate-label">参考汇率 (USD → CNY)</span>
+          <div class="val-input-wrap">
+            <span class="val-unit">¥</span>
+            <input id="usdCnyInput" type="number" step="0.05" min="1" max="20" value="6.70" aria-label="美元兑人民币汇率" />
+          </div>
+        </div>
+        <p class="helper-copy">支持直接修改 <strong>¢/分</strong> 或 <strong>¥/万分</strong>（双向联动），调整后首页卡片排名会实时重算。</p>
         <div id="valuationsList" class="valuations-list"></div>
       </section>
 
@@ -192,12 +227,22 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- Bottom iOS Navigation Bar -->
-  <nav class="bottom-nav" role="tablist" aria-label="主导航">
+  <nav class="bottom-nav bottom-nav-4" role="tablist" aria-label="主导航">
     <button class="nav-item active" data-tab="picker" role="tab" aria-selected="true" type="button">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
         <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <span>最佳卡</span>
+    </button>
+    <button class="nav-item" data-tab="credits" role="tab" aria-selected="false" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M20 12V20H4V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="2" y="7" width="20" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 20V7" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 7H8.5C7.1 7 6 5.9 6 4.5C6 3.1 7.1 2 8.5 2C10.5 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12 7H15.5C16.9 7 18 5.9 18 4.5C18 3.1 16.9 2 15.5 2C13.5 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span>报销</span>
     </button>
     <button class="nav-item" data-tab="wallet" role="tab" aria-selected="false" type="button">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -210,7 +255,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
         <path d="M4 21V14M4 10V3M12 21V12M12 8V3M20 21V16M20 12V3M1 14H7M9 8H15M17 16H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
-      <span>积分估值</span>
+      <span>估值</span>
     </button>
   </nav>
 

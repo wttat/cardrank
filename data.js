@@ -71,7 +71,10 @@ window.CARDRANK_DATA = {
         dining: "全球餐饮 3X UR（含外带/外送）",
         groceries: "线下超市 1X（网购生鲜 3X，不含 Target/Walmart）",
         travel: "OTA（Expedia/Booking/Trip.com 等）及广义旅行 2X；Chase Travel 5X"
-      }
+      },
+      credits: [
+        { id: "csp_hotel", title: "Chase Travel 酒店报销", amount: 50, freq: "annual", note: "按持卡年计算，经 Chase Travel 订酒店自动报销 $50" }
+      ]
     },
     {
       id: "chase_hyatt",
@@ -95,7 +98,10 @@ window.CARDRANK_DATA = {
         dining: "全球餐厅 2X Hyatt 积分",
         flights: "航司官网直购 2X",
         transit: "本地交通/通勤 2X（另含健身房 2X）"
-      }
+      },
+      credits: [
+        { id: "hyatt_fn", title: "Cat 1–4 免费房券 (FN)", amount: 0, badge: "1 晚 FN", freq: "annual", note: "每年持卡周年发放 1 张 Cat 1–4 房券（消费满 $15k 另送 1 张）" }
+      ]
     },
     {
       id: "chase_ihg_premier_select",
@@ -124,7 +130,12 @@ window.CARDRANK_DATA = {
         dining: "全球餐饮 6X IHG",
         travel: "全部旅行含 OTA/租车/打车 6X IHG",
         everyday: "日常 3X IHG（无 FTF；年刷 $25k 送 Diamond）"
-      }
+      },
+      credits: [
+        { id: "ihg_ps_fnb", title: "IHG 酒店餐饮报销", amount: 75, freq: "quarterly", note: "每自然季 $75（全年 $300），限 IHG 旗下酒店餐饮消费" },
+        { id: "ihg_ps_ua", title: "United TravelBank", amount: 25, freq: "semiannual", note: "每半年自动入账 $25（全年 $50，1月/7月发放，6个月有效）" },
+        { id: "ihg_ps_air", title: "航司直购机票报销", amount: 200, freq: "annual", note: "每自然年航司官网直购机票满 $250 返 $200" }
+      ]
     },
     {
       id: "chase_ihg_premier",
@@ -153,7 +164,11 @@ window.CARDRANK_DATA = {
         hotel_ihg: "IHG 旗下酒店 10X 刷卡分",
         gas: "加油站 5X IHG（比 Premier Select 的 3X 更高）",
         everyday: "所有日常消费 3X IHG（0 FTF）"
-      }
+      },
+      credits: [
+        { id: "ihg_p_ua", title: "United TravelBank", amount: 25, freq: "semiannual", note: "每半年自动入账 $25（全年 $50，需绑定 UA 账号）" },
+        { id: "ihg_p_fn", title: "40k 免费房券 (FN)", amount: 0, badge: "40k FN", freq: "annual", note: "每年持卡周年发放 1 张最高 40,000 分房券（可补差价）" }
+      ]
     },
 
     // --- User's Amex Cards (Default Selected) ---
@@ -177,7 +192,11 @@ window.CARDRANK_DATA = {
         hotel_marriott: "万豪旗下酒店 6X Bonvoy",
         dining: "全球餐厅 3X Bonvoy（每月 $25 餐饮报销）",
         flights: "航司直订机票 3X Bonvoy"
-      }
+      },
+      credits: [
+        { id: "brilliant_dining", title: "全球餐厅餐饮报销", amount: 25, freq: "monthly", note: "每自然月 $25（全年 $300），全球任意餐厅消费自动触发" },
+        { id: "brilliant_fn", title: "85k 免费房券 (FN)", amount: 0, badge: "85k FN", freq: "annual", note: "每年 11 月初到账（可补最多 15k 积分住 100k 酒店）" }
+      ]
     },
     {
       id: "amex_hilton_aspire",
@@ -201,7 +220,13 @@ window.CARDRANK_DATA = {
         dining: "仅限美国餐厅 7X Hilton（境外餐厅 3X）",
         flights: "航司直订 7X Hilton",
         travel: "指定租车 7X，其他旅行 3X"
-      }
+      },
+      credits: [
+        { id: "aspire_flight", title: "航司机票报销 (Flight Credit)", amount: 50, freq: "quarterly", note: "每自然季 $50（全年 $200），航司官网直购或 UA TravelBank" },
+        { id: "aspire_resort", title: "Hilton Resort 度假村报销", amount: 200, freq: "semiannual", note: "每半年 $200（全年 $400，1–6月 / 7–12月，限指定 Resort 名单）" },
+        { id: "aspire_clear", title: "CLEAR Plus 报销", amount: 199, freq: "annual", note: "每自然年最高报销 $199 CLEAR Plus 会员费" },
+        { id: "aspire_fn", title: "无上限免费房券 (FN)", amount: 0, badge: "无上限 FN", freq: "annual", note: "每年 3 月上旬到账，可兑换全球任意标准积分房" }
+      ]
     },
     {
       id: "amex_marriott_bonvoy_old",
@@ -220,7 +245,10 @@ window.CARDRANK_DATA = {
       notes: {
         hotel_marriott: "万豪旗下酒店 6X Bonvoy（老版 $95 绝版卡，每年送 35k FN）",
         everyday: "所有消费 2X Bonvoy（0 FTF）"
-      }
+      },
+      credits: [
+        { id: "bonvoy_old_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 1 月上旬到账（可补 15k 积分住 50k 酒店）" }
+      ]
     },
     {
       id: "amex_marriott_biz",
@@ -242,7 +270,10 @@ window.CARDRANK_DATA = {
         hotel_marriott: "万豪旗下酒店 6X Bonvoy",
         dining: "全球餐厅 4X Bonvoy",
         gas: "美国加油站 4X Bonvoy（另含无线话费/寄送 4X）"
-      }
+      },
+      credits: [
+        { id: "bonvoy_biz_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 9 月初到账（另享万豪官网 7% 商业卡折扣）" }
+      ]
     },
 
     // --- Other Popular US Cards (Optional / Toggleable) ---
@@ -281,7 +312,10 @@ window.CARDRANK_DATA = {
       notes: {
         everyday: "全球无类别 2X C1 里程（0 FTF，最强一卡流/境外兜底）",
         hotels: "Capital One Travel 酒店/租车 10X，机票 5X"
-      }
+      },
+      credits: [
+        { id: "vx_travel", title: "Capital One Travel 报销", amount: 300, freq: "annual", note: "每持卡年 $300，经 Capital One Travel 订票/酒店自动抵扣" }
+      ]
     },
     {
       id: "amex_gold",
@@ -303,7 +337,12 @@ window.CARDRANK_DATA = {
         dining: "全球餐厅 4X MR（年上限 $50,000）",
         groceries: "仅限美国超市 4X MR（年上限 $25,000）",
         flights: "航司官网直购机票 3X MR"
-      }
+      },
+      credits: [
+        { id: "gold_uber", title: "Uber Cash", amount: 10, freq: "monthly", note: "每月 $10（全年 $120），需绑定卡到 Uber" },
+        { id: "gold_dining", title: "指定餐饮报销", amount: 10, freq: "monthly", note: "每月 $10（Grubhub / Five Guys / Cheesecake Factory 等）" },
+        { id: "gold_resy", title: "Resy 餐厅报销", amount: 50, freq: "semiannual", note: "每半年 $50（全年 $100），限美国 Resy 合作餐厅" }
+      ]
     },
     {
       id: "amex_plat",
@@ -322,7 +361,14 @@ window.CARDRANK_DATA = {
       notes: {
         flights: "航司官网直购或 Amex Travel 机票 5X MR",
         hotels: "仅 Amex Travel 预付酒店 5X，官网直订仅 1X"
-      }
+      },
+      credits: [
+        { id: "plat_uber", title: "Uber Cash", amount: 15, freq: "monthly", note: "每月 $15（12月 $35，全年 $200）" },
+        { id: "plat_digital", title: "数字娱乐报销", amount: 20, freq: "monthly", note: "每月 $20（Disney+ / Hulu / NYT / WSJ 等）" },
+        { id: "plat_saks", title: "Saks Fifth Avenue", amount: 50, freq: "semiannual", note: "每半年 $50（1–6月 / 7–12月）" },
+        { id: "plat_airline", title: "航司杂费报销", amount: 200, freq: "annual", note: "每自然年 $200，限选定一家美国航司" },
+        { id: "plat_fhr", title: "FHR / THC 酒店报销", amount: 200, freq: "annual", note: "每自然年 $200，限 Amex Travel 预付" }
+      ]
     },
     {
       id: "chase_csr",
@@ -348,7 +394,10 @@ window.CARDRANK_DATA = {
       },
       notes: {
         travel: "OTA 及广义旅行 3X UR，Chase Travel 最高 10X"
-      }
+      },
+      credits: [
+        { id: "csr_travel", title: "广义旅行自动报销", amount: 300, freq: "annual", note: "每持卡年任意旅行消费自动抵扣 $300" }
+      ]
     },
     {
       id: "chase_cfu",

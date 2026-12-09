@@ -21,7 +21,10 @@
           activeSubCategory: "dining",
           foreignSpend: false,
           spendAmount: 100,
-          compactCats: false
+          compactCats: false,
+          usedCredits: {},
+          creditsFilter: "all",
+          usdCny: 6.70
         };
       }
       const parsed = JSON.parse(raw);
@@ -33,7 +36,10 @@
         activeSubCategory: parsed.activeSubCategory || parsed.activeCategory || "dining",
         foreignSpend: Boolean(parsed.foreignSpend),
         spendAmount: Number(parsed.spendAmount) > 0 ? Number(parsed.spendAmount) : 100,
-        compactCats: Boolean(parsed.compactCats)
+        compactCats: Boolean(parsed.compactCats),
+        usedCredits: (parsed.usedCredits && typeof parsed.usedCredits === "object") ? parsed.usedCredits : {},
+        creditsFilter: parsed.creditsFilter || "all",
+        usdCny: Number(parsed.usdCny) > 0 ? Number(parsed.usdCny) : 6.70
       };
     } catch {
       return {
@@ -44,7 +50,10 @@
         activeSubCategory: "dining",
         foreignSpend: false,
         spendAmount: 100,
-        compactCats: false
+        compactCats: false,
+        usedCredits: {},
+        creditsFilter: "all",
+        usdCny: 6.70
       };
     }
   }
@@ -119,7 +128,12 @@
     rankedList: document.getElementById("rankedList"),
     walletSearchInput: document.getElementById("walletSearchInput"),
     walletList: document.getElementById("walletList"),
+    creditsPeriodLabel: document.getElementById("creditsPeriodLabel"),
+    creditsSummary: document.getElementById("creditsSummary"),
+    creditsFilterBar: document.getElementById("creditsFilterBar"),
+    creditsList: document.getElementById("creditsList"),
     valuationsList: document.getElementById("valuationsList"),
+    usdCnyInput: document.getElementById("usdCnyInput"),
     resetValuationsBtn: document.getElementById("resetValuationsBtn"),
     exportConfigBtn: document.getElementById("exportConfigBtn"),
     importConfigBtn: document.getElementById("importConfigBtn"),
@@ -319,17 +333,26 @@
   }
 
   function renderValuations() {
+    el.usdCnyInput.value = state.usdCny.toFixed(2);
     el.valuationsList.innerHTML = Object.entries(DATA.currencies).map(([key, info]) => {
       const val = state.valuations[key] ?? info.defaultCpp;
+      const cnyPer10k = Math.round(val * 100 * state.usdCny);
+      const isCash = key === "cash";
       return `
         <div class="val-row">
           <div>
             <div class="val-name">${escapeHtml(info.name)}</div>
             <div class="val-hint">${escapeHtml(info.hint)}</div>
           </div>
-          <div class="val-input-wrap">
-            <input type="number" step="0.05" min="0" max="10" data-currency="${key}" value="${val}" ${key === "cash" ? "disabled" : ""} />
-            <span class="val-unit">¢</span>
+          <div class="val-inputs-grid">
+            <div class="val-input-wrap">
+              <span class="val-unit">¢/分</span>
+              <input type="number" step="0.05" min="0" max="10" data-currency="${key}" data-unit="cpp" value="${Number(val).toFixed(2)}" ${isCash ? "disabled" : ""} />
+            </div>
+            <div class="val-input-wrap cny">
+              <span class="val-unit">¥/万分</span>
+              <input type="number" step="10" min="0" max="10000" data-currency="${key}" data-unit="cny10k" value="${cnyPer10k}" ${isCash ? "disabled" : ""} />
+            </div>
           </div>
         </div>
       `;
@@ -354,10 +377,147 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getPeriodInfo(freq) {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth(); // 0..11
+    const q = Math.floor(m / 3) + 1; // 1..4
+    const h = m < 6 ? 1 : 2; // 1..2
+
+    let key, label, endDate;
+    if (freq === "monthly") {
+      key = `${y}-M${String(m + 1).padStart(2, "0")}`;
+      label = `${y}年${m + 1}月`;
+      endDate = new Date(y, m + 1, 0, 23, 59, 59);
+    } else if (freq === "quarterly") {
+      key = `${y}-Q${q}`;
+      label = `${y} Q${q}`;
+      endDate = new Date(y, q * 3, 0, 23, 59, 59);
+    } else if (freq === "semiannual") {
+      key = `${y}-H${h}`;
+      label = `${y} ${h === 1 ? "上半年" : "下半年"}`;
+      endDate = new Date(y, h * 6, 0, 23, 59, 59);
+    } else {
+      key = `${y}-Y`;
+      label = `${y} 年度`;
+      endDate = new Date(y, 12, 0, 23, 59, 59);
+    }
+    const daysLeft = Math.max(0, Math.ceil((endDate - now) / 86400000));
+    return { key, label, daysLeft };
+  }
+
+  function renderCredits() {
+    const now = new Date();
+    const q = Math.floor(now.getMonth() / 3) + 1;
+    el.creditsPeriodLabel.textContent = `${now.getFullYear()} Q${q} · ${now.getMonth() + 1}月`;
+
+    const selectedCards = getAllCards().filter(c => state.selectedCardIds.includes(c.id));
+    const allItems = [];
+    selectedCards.forEach(card => {
+      (card.credits || []).forEach(cr => {
+        const pInfo = getPeriodInfo(cr.freq);
+        const stateKey = `${cr.id}::${pInfo.key}`;
+        const done = Boolean(state.usedCredits[stateKey]);
+        allItems.push({ card, cr, pInfo, stateKey, done });
+      });
+    });
+
+    // Summary (cash-valued credits for current period)
+    const cashItems = allItems.filter(x => x.cr.amount > 0);
+    const totalCash = cashItems.reduce((s, x) => s + x.cr.amount, 0);
+    const usedCash = cashItems.filter(x => x.done).reduce((s, x) => s + x.cr.amount, 0);
+    const remainCash = totalCash - usedCash;
+    const pct = totalCash > 0 ? Math.round((usedCash / totalCash) * 100) : 0;
+    const fnCount = allItems.filter(x => x.cr.amount === 0 && !x.done).length;
+
+    el.creditsSummary.innerHTML = `
+      <div class="credits-summary-top">
+        <div>
+          <div class="credits-remaining-val">$${remainCash}</div>
+          <div class="credits-remaining-label">本周期剩余待报销${fnCount > 0 ? ` · 另有 ${fnCount} 张房券待用` : ""}</div>
+        </div>
+        <div class="credits-used-stat">
+          已用 $${usedCash} / $${totalCash}<br/>${pct}% 完成
+        </div>
+      </div>
+      <div class="credits-progress-track">
+        <div class="credits-progress-fill" style="width:${pct}%"></div>
+      </div>
+    `;
+
+    // Update filter pills UI
+    el.creditsFilterBar.querySelectorAll(".subcat-pill").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.cfilter === state.creditsFilter);
+    });
+
+    const filtered = allItems.filter(item => {
+      if (state.creditsFilter === "all") return true;
+      if (state.creditsFilter === "unused") return !item.done;
+      return item.cr.freq === state.creditsFilter;
+    });
+
+    if (filtered.length === 0) {
+      el.creditsList.innerHTML = `<div class="empty-state">${allItems.length === 0 ? "当前钱包中的卡片暂无预设报销项" : "该筛选条件下没有待处理的报销 🎉"}</div>`;
+      return;
+    }
+
+    const freqOrder = [
+      { id: "monthly", label: "月度报销 · MONTHLY" },
+      { id: "quarterly", label: "季度报销 · QUARTERLY" },
+      { id: "semiannual", label: "半年度报销 · SEMI-ANNUAL" },
+      { id: "annual", label: "年度报销与周年房券 · ANNUAL" }
+    ];
+
+    const htmlParts = [];
+    freqOrder.forEach(group => {
+      const rows = filtered.filter(x => x.cr.freq === group.id);
+      if (!rows.length) return;
+      // Unused first
+      rows.sort((a, b) => Number(a.done) - Number(b.done));
+      const pInfo = getPeriodInfo(group.id);
+      htmlParts.push(`
+        <div class="credit-group-title">
+          <span>${group.label}</span>
+          <span>${pInfo.label} · 剩 ${pInfo.daysLeft} 天</span>
+        </div>
+      `);
+      rows.forEach(({ card, cr, pInfo: pi, stateKey, done }) => {
+        const soon = !done && pi.daysLeft <= 25;
+        const amtText = cr.amount > 0 ? `$${cr.amount}` : (cr.badge || "权益");
+        const art = card.image
+          ? `<img class="credit-mini-art" src="${escapeHtml(card.image)}" alt="" />`
+          : "";
+        const dueLabel = done
+          ? `✓ ${pi.label} 已标记使用`
+          : (soon ? `⏰ 本周期剩 ${pi.daysLeft} 天截止` : `${pi.label} 有效`);
+        htmlParts.push(`
+          <div class="credit-item ${done ? "done" : ""} ${soon ? "urgent" : ""}" data-credit-key="${escapeHtml(stateKey)}">
+            <div class="credit-check">✓</div>
+            <div class="credit-body">
+              <div class="credit-head-row">
+                <div class="credit-title">${escapeHtml(cr.title)}</div>
+                <div class="credit-amount">${amtText}</div>
+              </div>
+              <div class="credit-card-row">
+                ${art}
+                <span>${escapeHtml(card.name)}</span>
+              </div>
+              <div class="credit-note">${escapeHtml(cr.note || "")}</div>
+              <span class="credit-due-tag ${soon ? "soon" : ""}">${dueLabel}</span>
+            </div>
+          </div>
+        `);
+      });
+    });
+
+    el.creditsList.innerHTML = htmlParts.join("");
+  }
+
   function renderAll() {
     renderHeader();
     renderCategories();
     renderResults();
+    renderCredits();
     renderWallet();
     renderValuations();
   }
@@ -433,28 +593,78 @@
     renderHeader();
     renderWallet();
     renderResults();
+    renderCredits();
+  });
+
+  el.creditsFilterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".subcat-pill");
+    if (!btn) return;
+    state.creditsFilter = btn.dataset.cfilter;
+    saveState();
+    renderCredits();
+  });
+
+  el.creditsList.addEventListener("click", (e) => {
+    const row = e.target.closest(".credit-item");
+    if (!row) return;
+    const key = row.dataset.creditKey;
+    if (state.usedCredits[key]) {
+      delete state.usedCredits[key];
+      showToast("已恢复为待报销");
+    } else {
+      state.usedCredits[key] = true;
+      showToast("已标记本周期已报销 ✓");
+    }
+    saveState();
+    renderCredits();
+  });
+
+  el.usdCnyInput.addEventListener("input", () => {
+    const fx = parseFloat(el.usdCnyInput.value);
+    if (!Number.isNaN(fx) && fx > 0) {
+      state.usdCny = fx;
+      saveState();
+      // Sync all cny10k inputs without losing focus on usdCnyInput
+      el.valuationsList.querySelectorAll('input[data-unit="cny10k"]').forEach(inp => {
+        const key = inp.dataset.currency;
+        const cpp = state.valuations[key] ?? DATA.currencies[key]?.defaultCpp ?? 1.0;
+        inp.value = Math.round(cpp * 100 * state.usdCny);
+      });
+    }
   });
 
   el.valuationsList.addEventListener("input", (e) => {
     const inp = e.target.closest("input[data-currency]");
     if (!inp) return;
     const key = inp.dataset.currency;
+    const unit = inp.dataset.unit;
     const num = parseFloat(inp.value);
-    if (!Number.isNaN(num) && num >= 0) {
+    if (Number.isNaN(num) || num < 0) return;
+
+    const row = inp.closest(".val-row");
+    if (unit === "cpp") {
       state.valuations[key] = num;
-      saveState();
-      renderResults();
+      const peer = row.querySelector('input[data-unit="cny10k"]');
+      if (peer) peer.value = Math.round(num * 100 * state.usdCny);
+    } else if (unit === "cny10k") {
+      const cpp = num / (100 * state.usdCny);
+      state.valuations[key] = Number(cpp.toFixed(3));
+      const peer = row.querySelector('input[data-unit="cpp"]');
+      if (peer) peer.value = cpp.toFixed(2);
     }
+    saveState();
+    renderResults();
   });
 
   el.resetValuationsBtn.addEventListener("click", () => {
     Object.entries(DATA.currencies).forEach(([k, v]) => {
       state.valuations[k] = v.defaultCpp;
     });
+    state.usdCny = 6.70;
     saveState();
     renderValuations();
     renderResults();
-    showToast("已恢复默认积分估值");
+    showToast("已恢复默认积分估值与汇率");
   });
 
   // Bottom nav tabs
