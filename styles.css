@@ -408,42 +408,65 @@ html, body {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.hero-main {
+.hero-card-art-wrap {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 14px;
+}
+
+.hero-card-img {
+  width: 96px;
+  height: 61px;
+  border-radius: 7px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  background: #111;
+}
+
+.hero-title-col {
+  min-width: 0;
+  flex: 1;
 }
 
 .hero-card-name {
   margin: 0;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
   color: #FFFFFF;
 }
 
 .hero-multiplier {
-  margin-top: 6px;
+  margin-top: 5px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .hero-return-box {
-  text-align: right;
-  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(10, 12, 16, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .hero-return-pct {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1;
   color: #FFFFFF;
@@ -451,9 +474,8 @@ html, body {
 }
 
 .hero-return-sub {
-  margin-top: 4px;
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -523,11 +545,21 @@ html, body {
 }
 
 .mini-swatch {
-  width: 34px;
-  height: 22px;
+  width: 48px;
+  height: 30px;
   border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   flex-shrink: 0;
+  overflow: hidden;
+  display: block;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.mini-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .rank-info {

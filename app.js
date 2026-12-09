@@ -1,5 +1,5 @@
 (function () {
-  const STORAGE_KEY = "cardrank_us_state_v1";
+  const STORAGE_KEY = "cardrank_us_state_v2";
   const DATA = window.CARDRANK_DATA;
 
   // --- State ---
@@ -221,21 +221,26 @@
       tags.push(`<span class="meta-tag">${escapeHtml(best.note)}</span>`);
     }
 
+    const heroArtHtml = best.card.image
+      ? `<img class="hero-card-img" src="${escapeHtml(best.card.image)}" alt="${escapeHtml(best.card.name)}" loading="eager" />`
+      : `<div class="hero-card-img" style="background:${best.card.gradient}"></div>`;
+
     el.heroWinnerContainer.innerHTML = `
       <article class="hero-card" style="background: ${best.card.gradient}">
         <div class="hero-top">
           <span class="winner-badge">★ 最佳首选 #1</span>
           <span class="hero-issuer">${escapeHtml(best.card.issuer)}</span>
         </div>
-        <div class="hero-main">
-          <div>
+        <div class="hero-card-art-wrap">
+          ${heroArtHtml}
+          <div class="hero-title-col">
             <h3 class="hero-card-name">${escapeHtml(best.card.name)}</h3>
             <div class="hero-multiplier">${rateLabel}</div>
           </div>
-          <div class="hero-return-box">
-            <div class="hero-return-pct">${best.netPct.toFixed(1)}%</div>
-            <div class="hero-return-sub">${earnedLabel}</div>
-          </div>
+        </div>
+        <div class="hero-return-box">
+          <div class="hero-return-pct">${best.netPct.toFixed(1)}%</div>
+          <div class="hero-return-sub">${earnedLabel}</div>
         </div>
         <div class="hero-meta-row">${tags.join("")}</div>
       </article>
@@ -252,10 +257,13 @@
         : (item.card.ftf === 0 ? `<span>0 FTF</span>` : "");
       const noteSpan = item.note ? `<span>· ${escapeHtml(item.note)}</span>` : "";
       const negClass = item.netPct < 0 ? "negative" : "";
+      const swatchInner = item.card.image
+        ? `<img src="${escapeHtml(item.card.image)}" alt="${escapeHtml(item.card.name)}" loading="lazy" />`
+        : "";
       return `
         <div class="rank-row">
           <div class="rank-num">#${idx + 2}</div>
-          <div class="mini-swatch" style="background:${item.card.gradient}"></div>
+          <div class="mini-swatch" style="background:${item.card.gradient}">${swatchInner}</div>
           <div class="rank-info">
             <div class="rank-name">${escapeHtml(item.card.name)}</div>
             <div class="rank-sub">
@@ -293,9 +301,12 @@
       const isCustom = Boolean(card.isCustom);
       const ftfLabel = card.ftf === 0 ? "0 FTF" : `FTF ${card.ftf}%`;
       const feeLabel = card.annualFee ? `$${card.annualFee}/yr` : "$0 年费";
+      const swatchInner = card.image
+        ? `<img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.name)}" loading="lazy" />`
+        : "";
       return `
         <div class="wallet-item ${selected ? "selected" : ""}" data-card-id="${card.id}">
-          <div class="mini-swatch" style="background:${card.gradient}"></div>
+          <div class="mini-swatch" style="background:${card.gradient}">${swatchInner}</div>
           <div class="wallet-meta">
             <div class="wallet-name">${escapeHtml(card.name)}</div>
             <div class="wallet-sub">${escapeHtml(card.issuer)} · ${curr} · ${ftfLabel} · ${feeLabel}</div>

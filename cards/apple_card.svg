@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="ti" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F8FA"/>
+      <stop offset="55%" stop-color="#E5E7EB"/>
+      <stop offset="100%" stop-color="#D1D5DB"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5E7EB"/>
+      <stop offset="50%" stop-color="#C4C9D4"/>
+      <stop offset="100%" stop-color="#9CA3AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="14" fill="url(#ti)"/>
+  <!-- Apple-like minimal mark -->
+  <path d="M48 44c0-5 4-9 9-10 0 5-4 9-9 10zm-2 4c-5 0-10 4-10 11 0 7 5 15 10 15 2 0 3-1 6-1s4 1 6 1c4 0 9-7 10-12-5-2-6-9-1-12-2-3-5-4-8-4-3 0-5 2-7 2-2 0-4-2-6-2z" fill="#6B7280" opacity="0.72"/>
+  <!-- Titanium EMV Chip -->
+  <rect x="36" y="96" width="44" height="34" rx="6" fill="url(#chip)" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="36" y1="108" x2="80" y2="108" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="36" y1="118" x2="80" y2="118" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="52" y1="96" x2="52" y2="130" stroke="#9CA3AF" stroke-width="1"/>
+  <line x1="64" y1="96" x2="64" y2="130" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="36" y="168" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="13" font-weight="600" fill="#6B7280" letter-spacing="1.2">APPLE CARD</text>
+</svg>
