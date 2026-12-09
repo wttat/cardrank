@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="刷哪张卡" />
+  <meta name="theme-color" content="#0A0C10" />
+  <title>CardRank · 一键查刷哪张卡最值</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M2 10H22" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 15H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="17.5" cy="15" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">CardRank</h1>
+          <p class="app-subtitle" id="walletCountSubtitle">已选 10 张卡 · 实时回报排序</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="fxToggle" class="pill-toggle" type="button" aria-pressed="false" title="切换外币/非美元消费（自动扣除 FTF）">
+          <span class="dot"></span>
+          <span class="label">非美元/跨境</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: BEST CARD PICKER -->
+    <main id="tab-picker" class="tab-view active" role="tabpanel">
+      <!-- Category Selector Grid -->
+      <section class="section-block" aria-label="消费类别">
+        <div class="section-head">
+          <span class="section-eyebrow">SELECT CATEGORY</span>
+          <button id="toggleAllCatsBtn" class="text-btn" type="button">收起</button>
+        </div>
+        <div id="categoryGrid" class="category-grid"></div>
+        <!-- Contextual sub-selector for Hotels / Travel / Mobile Pay -->
+        <div id="subCategoryBar" class="subcat-bar hidden"></div>
+      </section>
+
+      <!-- Ranked Results -->
+      <section class="section-block results-section" aria-label="推荐信用卡排序">
+        <div class="results-header">
+          <div class="results-title-wrap">
+            <span class="results-cat-icon" id="activeCatIcon">🍽️</span>
+            <div>
+              <h2 class="results-title" id="activeCatTitle">餐饮美食</h2>
+              <p class="results-desc" id="activeCatDesc">餐厅、咖啡厅、外带与合资格外卖</p>
+            </div>
+          </div>
+          <div class="spend-chip">
+            <span class="spend-prefix">$</span>
+            <input id="spendAmountInput" type="number" inputmode="decimal" min="1" step="10" value="100" aria-label="消费金额" />
+          </div>
+        </div>
+
+        <!-- #1 Winner Card -->
+        <div id="heroWinnerContainer"></div>
+
+        <!-- Runner-ups -->
+        <div class="runnerup-head" id="runnerUpHead">
+          <span>其他备选卡片</span>
+          <span id="fxHintText" class="fx-hint">按当前积分估值排序</span>
+        </div>
+        <div id="rankedList" class="ranked-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: MY WALLET -->
+    <main id="tab-wallet" class="tab-view" role="tabpanel">
+      <section class="section-block">
+        <div class="wallet-toolbar">
+          <div>
+            <span class="section-eyebrow">MY WALLET</span>
+            <h2 class="view-heading">管理我的持卡</h2>
+          </div>
+          <button id="openAddCardBtn" class="primary-chip-btn" type="button">+ 添加自定义卡</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="walletSearchInput" type="search" placeholder="搜索银行或卡名（如 Chase, Amex, Capital One, Citi...）" autocomplete="off" />
+        </div>
+
+        <div id="walletList" class="wallet-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: VALUATIONS & SETTINGS -->
+    <main id="tab-valuations" class="tab-view" role="tabpanel">
+      <section class="section-block">
+        <div class="wallet-toolbar">
+          <div>
+            <span class="section-eyebrow">POINT VALUATIONS</span>
+            <h2 class="view-heading">积分估值 (¢ / pt)</h2>
+          </div>
+          <button id="resetValuationsBtn" class="ghost-btn" type="button">恢复默认</button>
+        </div>
+        <p class="helper-copy">调整各家积分每点价值（美分），首页的等效返现率会自动重新计算并实时重排最佳卡片。</p>
+        <div id="valuationsList" class="valuations-list"></div>
+      </section>
+
+      <section class="section-block data-block">
+        <span class="section-eyebrow">LOCAL STORAGE</span>
+        <h3 class="sub-heading">数据备份与恢复</h3>
+        <p class="helper-copy">所有持卡选择与估值仅保存在本机浏览器中，不上传云端。</p>
+        <div class="data-actions">
+          <button id="exportConfigBtn" class="secondary-btn" type="button">复制配置 JSON</button>
+          <button id="importConfigBtn" class="secondary-btn" type="button">导入配置 JSON</button>
+          <button id="resetAllBtn" class="danger-btn" type="button">重置全部设置</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Custom Card Sheet (iOS Bottom Sheet) -->
+  <div id="addCardModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addCardTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h3 id="addCardTitle">添加自定义信用卡</h3>
+        <button id="closeAddCardBtn" class="icon-close-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <form id="addCardForm" class="sheet-form">
+        <label class="field">
+          <span>卡片名称</span>
+          <input type="text" id="newCardName" required placeholder="例如：Amex Blue Cash Preferred" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>发卡行</span>
+            <input type="text" id="newCardIssuer" required placeholder="Chase / Amex / Citi" />
+          </label>
+          <label class="field">
+            <span>积分体系</span>
+            <select id="newCardCurrency"></select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>基础倍率 (Everyday)</span>
+            <input type="number" id="newCardBaseRate" step="0.1" min="0" value="1" required />
+          </label>
+          <label class="field">
+            <span>外币手续费 FTF (%)</span>
+            <input type="number" id="newCardFtf" step="0.1" min="0" max="10" value="0" required />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>主打高倍率类别</span>
+            <select id="newCardBonusCat"></select>
+          </label>
+          <label class="field">
+            <span>该类别倍率</span>
+            <input type="number" id="newCardBonusRate" step="0.1" min="0" value="3" />
+          </label>
+        </div>
+        <label class="field">
+          <span>备注（可选）</span>
+          <input type="text" id="newCardNote" placeholder="例如：仅限美国超市、不含 Target" />
+        </label>
+        <button type="submit" class="submit-btn">保存到我的钱包</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Bottom iOS Navigation Bar -->
+  <nav class="bottom-nav" role="tablist" aria-label="主导航">
+    <button class="nav-item active" data-tab="picker" role="tab" aria-selected="true" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span>最佳卡</span>
+    </button>
+    <button class="nav-item" data-tab="wallet" role="tab" aria-selected="false" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M2 10H22" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>我的钱包</span>
+    </button>
+    <button class="nav-item" data-tab="valuations" role="tab" aria-selected="false" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M4 21V14M4 10V3M12 21V12M12 8V3M20 21V16M20 12V3M1 14H7M9 8H15M17 16H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>积分估值</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

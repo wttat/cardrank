@@ -1,0 +1,18 @@
+{
+  "name": "CardRank · 美卡返利速查",
+  "short_name": "刷哪张卡",
+  "description": "类似 MaxRewards 的美卡按消费类别一键查询最高返利信用卡工具，iOS Safari 友好",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A0C10",
+  "theme_color": "#0A0C10",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
