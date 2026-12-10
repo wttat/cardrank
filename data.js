@@ -64,16 +64,18 @@ window.CARDRANK_DATA = {
         hotel_ihg: 2,
         travel: 2,
         transit: 2,
-        gas: 1,
+        gas: 3,
         everyday: 1
       },
       notes: {
         dining: "全球餐饮 3X UR（含外带/外送）",
+        gas: "加油站与 EV 充电 3X UR（2026/6 新政）",
         groceries: "线下超市 1X（网购生鲜 3X，不含 Target/Walmart）",
-        travel: "OTA（Expedia/Booking/Trip.com 等）及广义旅行 2X；Chase Travel 5X"
+        travel: "OTA 及广义旅行 2X；Airbnb/Vrbo 民宿 3X；Chase Travel 5X"
       },
       credits: [
-        { id: "csp_hotel", title: "Chase Travel 酒店报销", amount: 50, freq: "annual", note: "按持卡年计算，经 Chase Travel 订酒店自动报销 $50" }
+        { id: "csp_hotel", title: "Chase Travel 酒店报销", amount: 100, freq: "annual", note: "2026/6 起翻倍至每持卡年 $100（原 $50），经 Chase Travel 预付酒店自动报销" },
+        { id: "csp_doordash", title: "DoorDash 杂货/日用减免", amount: 10, freq: "monthly", note: "每月 $10 满减（限 DoorDash 非餐饮类杂货/日用订单，需激活 DashPass）" }
       ]
     },
     {
