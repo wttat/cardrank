@@ -114,7 +114,9 @@
   // --- DOM Refs ---
   const el = {
     walletCountSubtitle: document.getElementById("walletCountSubtitle"),
+    appVersionBadge: document.getElementById("appVersionBadge"),
     fxToggle: document.getElementById("fxToggle"),
+    refreshAppBtn: document.getElementById("refreshAppBtn"),
     toggleAllCatsBtn: document.getElementById("toggleAllCatsBtn"),
     categoryGrid: document.getElementById("categoryGrid"),
     subCategoryBar: document.getElementById("subCategoryBar"),
@@ -556,6 +558,18 @@
     renderResults();
     showToast(state.foreignSpend ? "已开启非美元消费（自动扣减 FTF）" : "已切回美元境内消费");
   });
+
+  if (el.refreshAppBtn) {
+    el.refreshAppBtn.addEventListener("click", () => {
+      el.refreshAppBtn.classList.add("spinning");
+      showToast("正在拉取最新版本…");
+      setTimeout(() => {
+        const u = new URL(window.location.href);
+        u.searchParams.set("_r", String(Date.now()));
+        window.location.replace(u.toString());
+      }, 220);
+    });
+  }
 
   el.spendAmountInput.addEventListener("input", () => {
     const val = parseFloat(el.spendAmountInput.value);

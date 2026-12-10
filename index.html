@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210b" />
+  <link rel="stylesheet" href="styles.css?v=20261210c" />
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -32,8 +32,11 @@
           </svg>
         </div>
         <div>
-          <h1 class="app-title">CardRank</h1>
-          <p class="app-subtitle" id="walletCountSubtitle">已选 10 张卡 · 实时回报排序</p>
+          <div class="title-row">
+            <h1 class="app-title">CardRank</h1>
+            <span class="version-badge" id="appVersionBadge">v1.3</span>
+          </div>
+          <p class="app-subtitle" id="walletCountSubtitle">已选 9 张美卡 · 实时回报排序</p>
         </div>
       </div>
 
@@ -41,6 +44,12 @@
         <button id="fxToggle" class="pill-toggle" type="button" aria-pressed="false" title="切换外币/非美元消费（自动扣除 FTF）">
           <span class="dot"></span>
           <span class="label">非美元/跨境</span>
+        </button>
+        <button id="refreshAppBtn" class="icon-refresh-btn" type="button" aria-label="刷新最新版本" title="刷新最新版本">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12A9 9 0 1 1 18.36 5.64L21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 3V8H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </button>
       </div>
     </header>
@@ -259,7 +268,7 @@
     </button>
   </nav>
 
-  <script src="data.js?v=20261210b"></script>
-  <script src="app.js?v=20261210b"></script>
+  <script src="data.js?v=20261210c"></script>
+  <script src="app.js?v=20261210c"></script>
 </body>
 </html>

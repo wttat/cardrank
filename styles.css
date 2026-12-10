@@ -86,6 +86,12 @@ html, body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
+.title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
 .app-title {
   margin: 0;
   font-family: 'Instrument Serif', Georgia, serif;
@@ -96,10 +102,57 @@ html, body {
   color: #FFFDF7;
 }
 
+.version-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  letter-spacing: 0.3px;
+}
+
 .app-subtitle {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.icon-refresh-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.icon-refresh-btn:active {
+  transform: scale(0.92);
+  color: var(--gold);
+  border-color: var(--gold-border);
+}
+
+.icon-refresh-btn.spinning svg {
+  animation: spin360 0.6s linear infinite;
+}
+
+@keyframes spin360 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .pill-toggle {
