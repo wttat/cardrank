@@ -136,7 +136,8 @@ window.CARDRANK_DATA = {
       credits: [
         { id: "ihg_ps_fnb", title: "IHG 酒店餐饮报销", amount: 75, freq: "quarterly", note: "每自然季 $75（全年 $300），限 IHG 旗下酒店餐饮消费" },
         { id: "ihg_ps_ua", title: "United TravelBank", amount: 25, freq: "semiannual", note: "每半年自动入账 $25（全年 $50，1月/7月发放，6个月有效）" },
-        { id: "ihg_ps_air", title: "航司直购机票报销", amount: 200, freq: "annual", note: "每自然年航司官网直购机票满 $250 返 $200" }
+        { id: "ihg_ps_air", title: "航司直购机票报销", amount: 200, freq: "annual", note: "每自然年航司官网直购机票满 $250 返 $200" },
+        { id: "ihg_ps_fn", title: "60k 免费房券 (FN)", amount: 0, badge: "60k FN", freq: "annual", note: "每年持卡周年发放 1 张最高 60,000 分房券（可补积分）" }
       ]
     },
     {
@@ -145,7 +146,7 @@ window.CARDRANK_DATA = {
       issuer: "Chase",
       currency: "ihg",
       ftf: 0,
-      annualFee: 99,
+      annualFee: 150,
       defaultSelected: true,
       image: "cards/chase_ihg_premier.png",
       gradient: "linear-gradient(135deg, #4B606E 0%, #24333D 65%, #6A8291 100%)",
@@ -153,23 +154,23 @@ window.CARDRANK_DATA = {
         hotel_ihg: 10,
         dining: 5,
         flights: 5,
-        hotels: 5,
-        hotel_hyatt: 5,
-        hotel_marriott: 5,
-        hotel_hilton: 5,
-        travel: 5,
-        transit: 5,
+        groceries: 5,
         gas: 5,
+        travel: 5,
         everyday: 3
       },
       notes: {
-        hotel_ihg: "IHG 旗下酒店 10X 刷卡分",
+        hotel_ihg: "IHG 旗下酒店 10X 刷卡分（叠加会员最高 24X）",
+        groceries: "2027/1/1 起新增超市 5X IHG（老持卡人 2026 年底前仍按旧版 3X）",
+        travel: "2027/1/1 起由广义旅行 5X 调整为「航司直购 + 租车 5X」，其他酒店/OTA 降为 3X",
         gas: "加油站 5X IHG（比 Premier Select 的 3X 更高）",
-        everyday: "所有日常消费 3X IHG（0 FTF）"
+        everyday: "所有日常消费 3X IHG（0 FTF；年费 2027 年起调至 $150）"
       },
       credits: [
+        { id: "ihg_p_fnb", title: "IHG 酒店餐饮报销", amount: 25, freq: "quarterly", note: "2026/10 改版新增：每自然季 $25（全年 $100），限入住 IHG 酒店餐饮单次抵扣" },
         { id: "ihg_p_ua", title: "United TravelBank", amount: 25, freq: "semiannual", note: "每半年自动入账 $25（全年 $50，需绑定 UA 账号）" },
-        { id: "ihg_p_fn", title: "40k 免费房券 (FN)", amount: 0, badge: "40k FN", freq: "annual", note: "每年持卡周年发放 1 张最高 40,000 分房券（可补差价）" }
+        { id: "ihg_p_air", title: "航司直购机票报销", amount: 100, freq: "annual", note: "2026/10 改版新增：每自然年航司直购机票满 $250 返 $100（有效期至 2027/12/31）" },
+        { id: "ihg_p_fn", title: "50k 免费房券 (FN)", amount: 0, badge: "50k FN", freq: "annual", note: "2027 年起周年房券上限由 40k 提升至 50,000 分（可补差价）" }
       ]
     },
 
@@ -197,7 +198,7 @@ window.CARDRANK_DATA = {
       },
       credits: [
         { id: "brilliant_dining", title: "全球餐厅餐饮报销", amount: 25, freq: "monthly", note: "每自然月 $25（全年 $300），全球任意餐厅消费自动触发" },
-        { id: "brilliant_fn", title: "85k 免费房券 (FN)", amount: 0, badge: "85k FN", freq: "annual", note: "每年 11 月初到账（可补最多 15k 积分住 100k 酒店）" }
+        { id: "brilliant_fn", title: "85k 免费房券 (FN)", amount: 0, badge: "85k FN", freq: "annual", note: "每年 11 月初到账（最高可补 25k 积分住 110k 酒店）" }
       ]
     },
     {
@@ -221,12 +222,12 @@ window.CARDRANK_DATA = {
         hotel_hilton: "Hilton 旗下酒店 14X 刷卡分（叠加钻卡共 34X）",
         dining: "仅限美国餐厅 7X Hilton（境外餐厅 3X）",
         flights: "航司直订 7X Hilton",
-        travel: "指定租车 7X，其他旅行 3X"
+        travel: "仅限指定租车公司 7X（普通 OTA/酒店仅 3X）"
       },
       credits: [
         { id: "aspire_flight", title: "航司机票报销 (Flight Credit)", amount: 50, freq: "quarterly", note: "每自然季 $50（全年 $200），航司官网直购或 UA TravelBank" },
         { id: "aspire_resort", title: "Hilton Resort 度假村报销", amount: 200, freq: "semiannual", note: "每半年 $200（全年 $400，1–6月 / 7–12月，限指定 Resort 名单）" },
-        { id: "aspire_clear", title: "CLEAR Plus 报销", amount: 199, freq: "annual", note: "每自然年最高报销 $199 CLEAR Plus 会员费" },
+        { id: "aspire_clear", title: "CLEAR Plus 报销", amount: 219, freq: "annual", note: "每自然年最高报销 $219 CLEAR Plus 会员费（已随涨价同步上调）" },
         { id: "aspire_fn", title: "无上限免费房券 (FN)", amount: 0, badge: "无上限 FN", freq: "annual", note: "每年 3 月上旬到账，可兑换全球任意标准积分房" }
       ]
     },
@@ -249,7 +250,7 @@ window.CARDRANK_DATA = {
         everyday: "所有消费 2X Bonvoy（0 FTF）"
       },
       credits: [
-        { id: "bonvoy_old_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 1 月上旬到账（可补 15k 积分住 50k 酒店）" }
+        { id: "bonvoy_old_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 1 月上旬到账（最高可补 25k 积分住 60k 酒店）" }
       ]
     },
     {
@@ -274,7 +275,7 @@ window.CARDRANK_DATA = {
         gas: "美国加油站 4X Bonvoy（另含无线话费/寄送 4X）"
       },
       credits: [
-        { id: "bonvoy_biz_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 9 月初到账（另享万豪官网 7% 商业卡折扣）" }
+        { id: "bonvoy_biz_fn", title: "35k 免费房券 (FN)", amount: 0, badge: "35k FN", freq: "annual", note: "每年 9 月初到账（最高可补 25k 积分；另享万豪官网 7% 商业卡折扣）" }
       ]
     },
 
