@@ -24,6 +24,7 @@ window.CARDRANK_DATA = {
       desc: "酒店直订消费（可按集团细分查看联名卡高倍）",
       subcategories: [
         { id: "hotels",          label: "通用酒店" },
+        { id: "hotel_airbnb",    label: "Airbnb 民宿" },
         { id: "hotel_hyatt",     label: "Hyatt 凯悦" },
         { id: "hotel_marriott",  label: "Marriott 万豪" },
         { id: "hotel_hilton",    label: "Hilton 希尔顿" },
@@ -58,6 +59,7 @@ window.CARDRANK_DATA = {
         groceries: 1,
         flights: 2,
         hotels: 2,
+        hotel_airbnb: 3,
         hotel_hyatt: 2,
         hotel_marriott: 2,
         hotel_hilton: 2,
@@ -70,6 +72,7 @@ window.CARDRANK_DATA = {
       notes: {
         dining: "全球餐饮 3X UR（含外带/外送）",
         gas: "加油站与 EV 充电 3X UR（2026/6 新政）",
+        hotel_airbnb: "Airbnb / Vrbo 等度假民宿 3X UR（2026/6 新政，0 FTF）",
         groceries: "线下超市 1X（网购生鲜 3X，不含 Target/Walmart）",
         travel: "OTA 及广义旅行 2X；Airbnb/Vrbo 民宿 3X；Chase Travel 5X"
       },
